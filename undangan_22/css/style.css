@@ -408,7 +408,7 @@ body {
   height: auto;
   transform-origin: top left;
   transform: rotate(90deg) translateY(-100%);
-  filter: drop-shadow(0 4px 10px rgba(78, 38, 20, 0.15));
+  filter: drop-shadow(0 4px 10px rgba(93, 123, 180, 0.16));
 }
 
 .gate-batik-bl-wrap {
@@ -425,7 +425,7 @@ body {
   height: auto;
   transform-origin: bottom left;
   transform: rotate(-90deg) scaleY(-1);
-  filter: drop-shadow(0 -3px 10px rgba(78, 38, 20, 0.14));
+  filter: drop-shadow(0 -3px 10px rgba(93, 123, 180, 0.15));
 }
 
 @media (min-width: 400px) {
@@ -940,7 +940,7 @@ body {
   }
 }
 
-/* 3D Dynamic Warm Sepia Shading overlay during door swing */
+/* 3D Dynamic Soft Periwinkle Blue Shading overlay during door swing */
 .door-shade-overlay {
   position: absolute;
   inset: 0;
@@ -951,11 +951,11 @@ body {
 }
 
 .door-shade-left {
-  background: linear-gradient(to right, transparent 35%, rgba(62, 28, 18, 0.32) 100%);
+  background: linear-gradient(to right, transparent 42%, rgba(93, 123, 180, 0.16) 100%);
 }
 
 .door-shade-right {
-  background: linear-gradient(to left, transparent 35%, rgba(62, 28, 18, 0.32) 100%);
+  background: linear-gradient(to left, transparent 42%, rgba(93, 123, 180, 0.16) 100%);
 }
 
 #gatePage.doors-opened .door-shade-overlay {
