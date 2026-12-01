@@ -272,14 +272,145 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(0.8deg);
+  35% {
+    transform: rotate(1.5deg);
+  }
+  70% {
+    transform: rotate(-0.7deg);
   }
 }
 
 .wind-sway-corner {
-  animation: windBouquetTopLeft 8s ease-in-out infinite;
+  animation: windBouquetTopLeft 6.4s ease-in-out infinite;
   transform-origin: 0% 0%;
+}
+
+/* Articulated Botanical Leaf-by-Leaf Stage & Individual Staggered Motion */
+.bouquet-stage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(42, 54, 70, 0.09));
+}
+
+.bouquet-stage-tl {
+  aspect-ratio: 460 / 535;
+}
+
+.bouquet-stage-br {
+  aspect-ratio: 556 / 499;
+}
+
+.bouquet-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* BS1 (bucket_sudut.png) Individual Leaves & Branches */
+.bs1-twig-tr {
+  transform-origin: 42% 28%;
+  animation: bs1TwigSway 4.2s cubic-bezier(0.42, 0.08, 0.58, 0.92) -0.4s infinite;
+}
+@keyframes bs1TwigSway {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(3.3deg); }
+  58% { transform: rotate(-1.6deg); }
+  82% { transform: rotate(2.1deg); }
+}
+
+.bs1-top-leaf {
+  transform-origin: 32% 35%;
+  animation: bs1TopLeafSway 5.1s cubic-bezier(0.42, 0.08, 0.58, 0.92) -1.3s infinite;
+}
+@keyframes bs1TopLeafSway {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-2.6deg); }
+  70% { transform: rotate(1.9deg); }
+}
+
+.bs1-lower-left {
+  transform-origin: 21% 55%;
+  animation: bs1LowerLeftSway 4.7s cubic-bezier(0.42, 0.08, 0.58, 0.92) -2.4s infinite;
+}
+@keyframes bs1LowerLeftSway {
+  0%, 100% { transform: rotate(0deg); }
+  32% { transform: rotate(-3.1deg); }
+  68% { transform: rotate(2.2deg); }
+}
+
+.bs1-lower-right {
+  transform-origin: 38% 54%;
+  animation: bs1LowerRightSway 5.7s cubic-bezier(0.42, 0.08, 0.58, 0.92) -0.8s infinite;
+}
+@keyframes bs1LowerRightSway {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(2.7deg); }
+  75% { transform: rotate(-1.7deg); }
+}
+
+.bs1-center-flower {
+  transform-origin: 35% 45%;
+  animation: bs1CenterBloom 6.3s ease-in-out -1.8s infinite;
+}
+@keyframes bs1CenterBloom {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(1.5deg) scale(1.018); }
+}
+
+/* BS2 (bucket_sudut_1.png) Individual Leaves & Branches */
+.bs2-right-branch {
+  transform-origin: 42% 54%;
+  animation: bs2BranchSway 4.3s cubic-bezier(0.42, 0.08, 0.58, 0.92) -0.3s infinite;
+}
+@keyframes bs2BranchSway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-3.4deg); }
+  60% { transform: rotate(1.7deg); }
+  84% { transform: rotate(-2.2deg); }
+}
+
+.bs2-top-leaf {
+  transform-origin: 22% 33%;
+  animation: bs2TopLeafSway 5.0s cubic-bezier(0.42, 0.08, 0.58, 0.92) -1.5s infinite;
+}
+@keyframes bs2TopLeafSway {
+  0%, 100% { transform: rotate(0deg); }
+  36% { transform: rotate(2.9deg); }
+  72% { transform: rotate(-1.9deg); }
+}
+
+.bs2-lower-sprig {
+  transform-origin: 40% 61%;
+  animation: bs2LowerSprigSway 4.8s cubic-bezier(0.42, 0.08, 0.58, 0.92) -2.7s infinite;
+}
+@keyframes bs2LowerSprigSway {
+  0%, 100% { transform: rotate(0deg); }
+  32% { transform: rotate(3.1deg); }
+  66% { transform: rotate(-2.0deg); }
+}
+
+.bs2-bottom-leaves {
+  transform-origin: 22% 62%;
+  animation: bs2BottomLeafSway 5.8s cubic-bezier(0.42, 0.08, 0.58, 0.92) -0.9s infinite;
+}
+@keyframes bs2BottomLeafSway {
+  0%, 100% { transform: rotate(0deg); }
+  42% { transform: rotate(-2.4deg); }
+  78% { transform: rotate(1.6deg); }
+}
+
+.bs2-center-flower {
+  transform-origin: 25% 48%;
+  animation: bs2CenterBloom 6.4s ease-in-out -2.1s infinite;
+}
+@keyframes bs2CenterBloom {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-1.6deg) scale(1.018); }
 }
 
 @keyframes breezeLeaf {
@@ -641,10 +772,10 @@ body {
   transform: none;
 }
 
-/* 2. Organic Subtle Wind Sway */
+/* 2. Organic Noticeable Wind Sway */
 .gate-flower-sway-left {
   transform-origin: bottom left;
-  animation: gateFlowerWindSwayLeft 7.6s ease-in-out infinite;
+  animation: gateFlowerWindSwayLeft 6.4s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -652,14 +783,17 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(0.9deg);
+  38% {
+    transform: rotate(1.4deg);
+  }
+  72% {
+    transform: rotate(-0.6deg);
   }
 }
 
 .gate-flower-sway-right {
   transform-origin: bottom right;
-  animation: gateFlowerWindSwayRight 8.0s ease-in-out 0.6s infinite;
+  animation: gateFlowerWindSwayRight 6.6s ease-in-out 0.5s infinite;
   will-change: transform;
 }
 
@@ -667,8 +801,11 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(-0.9deg);
+  38% {
+    transform: rotate(-1.5deg);
+  }
+  72% {
+    transform: rotate(0.7deg);
   }
 }
 
@@ -726,7 +863,7 @@ body {
 .gate-corner-sway-tl {
   transform-origin: 0% 0%;
   -webkit-transform-origin: 0% 0%;
-  animation: gateCornerWindSwayTL 8.2s ease-in-out infinite;
+  animation: gateCornerWindSwayTL 6.2s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -734,8 +871,11 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(0.75deg);
+  36% {
+    transform: rotate(1.4deg);
+  }
+  70% {
+    transform: rotate(-0.6deg);
   }
 }
 
@@ -1761,70 +1901,61 @@ body {
   }
 }
 
-/* 1. Top-Left Corner (bucket_sudut.png native orientation flush to corner) */
+/* 1. Top-Left Corner (bucket_sudut articulated stack flush to corner without heavy clip) */
 .hero-corner-tl {
-  top: -28px;
-  left: -24px;
-  width: 208px !important;
+  top: -8px;
+  left: -6px;
+  width: 196px !important;
   transform-origin: top left;
-}
-.hero-corner-tl img {
-  transform: none;
 }
 
 /* 2. Top-Right Corner (bucket_sudut.png mirrored, subtle static whisper) */
 .hero-corner-tr {
-  top: -24px;
-  right: -20px;
-  width: 166px !important;
+  top: -8px;
+  right: -6px;
+  width: 158px !important;
   transform-origin: top right;
 }
-.hero-corner-tr img {
+.hero-corner-tr > img {
   transform: scaleX(-1);
 }
 
-/* 3. Bottom-Left Corner (bucket_sudut_1.png native orientation flush to corner) */
+/* 3. Bottom-Left Corner (bucket_sudut_1 articulated stack flush to corner) */
 .hero-corner-bl {
-  bottom: -28px;
-  left: -20px;
-  width: 188px !important;
+  bottom: -10px;
+  left: -6px;
+  width: 184px !important;
   transform-origin: bottom left;
 }
-.hero-corner-bl img {
-  transform: none;
-}
 
-/* 4. Bottom-Right Corner (bucket_sudut_1.png mirrored flush to corner) */
+/* 4. Bottom-Right Corner (bucket_sudut_1 mirrored articulated stack flush to corner) */
 .hero-corner-br {
-  bottom: -28px;
-  right: -20px;
-  width: 214px !important;
+  bottom: -10px;
+  right: -4px;
+  width: 198px !important;
   transform-origin: bottom right;
-}
-.hero-corner-br img {
-  transform: scaleX(-1);
 }
 
 @media (min-width: 400px) {
   .hero-corner-tl {
-    width: 230px !important;
+    width: 208px !important;
   }
   .hero-corner-tr {
-    width: 186px !important;
+    width: 170px !important;
   }
   .hero-corner-bl {
-    width: 210px !important;
+    width: 192px !important;
   }
   .hero-corner-br {
-    width: 238px !important;
+    width: 208px !important;
   }
 }
 
-.hero-corner-bouquet img {
+.hero-corner-bouquet > img {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 4px 12px rgba(42, 54, 70, 0.10));
+  filter: drop-shadow(0 4px 12px rgba(42, 54, 70, 0.09));
 }
 
 
@@ -2554,7 +2685,7 @@ body {
 .hero-flower-sway-left {
   transform-origin: bottom left;
   -webkit-transform-origin: bottom left;
-  animation: heroLeafStemSwayLeft 7.6s ease-in-out infinite;
+  animation: heroLeafStemSwayLeft 6.4s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -2562,8 +2693,11 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(0.9deg);
+  38% {
+    transform: rotate(1.4deg);
+  }
+  72% {
+    transform: rotate(-0.6deg);
   }
 }
 
@@ -2571,7 +2705,7 @@ body {
 .hero-flower-sway-right {
   transform-origin: bottom right;
   -webkit-transform-origin: bottom right;
-  animation: heroLeafStemSwayRight 8.0s ease-in-out 0.6s infinite;
+  animation: heroLeafStemSwayRight 6.8s ease-in-out 0.5s infinite;
   will-change: transform;
 }
 
@@ -2579,8 +2713,11 @@ body {
   0%, 100% {
     transform: rotate(0deg);
   }
-  50% {
-    transform: rotate(-0.9deg);
+  38% {
+    transform: rotate(-1.5deg);
+  }
+  72% {
+    transform: rotate(0.7deg);
   }
 }
 
