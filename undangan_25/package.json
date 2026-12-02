@@ -1,0 +1,9 @@
+{
+  "name": "undangan-25-tuscan-conservatory",
+  "version": "1.0.0",
+  "description": "Undangan Pernikahan Digital Habib & Adiba — Tuscan Conservatory & Olive Champagne",
+  "scripts": {
+    "start": "npx -y serve -l 3000 ."
+  },
+  "private": true
+}

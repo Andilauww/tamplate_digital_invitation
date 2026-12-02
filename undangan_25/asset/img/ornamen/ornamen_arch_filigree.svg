@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="320" height="420">
+  <defs>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC493"/>
+      <stop offset="50%" stop-color="#C6A46C"/>
+      <stop offset="100%" stop-color="#8F6E39"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Florentine Arch -->
+  <path d="M22 396 L22 156 C22 78 84 22 160 22 C236 22 298 78 298 156 L298 396 Z" fill="none" stroke="url(#archGold)" stroke-width="2.4"/>
+  <!-- Inner Hairline Arch -->
+  <path d="M30 388 L30 158 C30 86 88 31 160 31 C232 31 290 86 290 158 L290 388 Z" fill="none" stroke="url(#archGold)" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Top crest finial -->
+  <circle cx="160" cy="22" r="5" fill="#F8F4EC" stroke="url(#archGold)" stroke-width="1.8"/>
+  <path d="M138 24 Q160 8 182 24" fill="none" stroke="url(#archGold)" stroke-width="1.3"/>
+  <!-- Bottom corner flourishes -->
+  <circle cx="22" cy="396" r="3.5" fill="url(#archGold)"/>
+  <circle cx="298" cy="396" r="3.5" fill="url(#archGold)"/>
+  <path d="M126 396 Q160 408 194 396" fill="none" stroke="url(#archGold)" stroke-width="1.4"/>
+  <circle cx="160" cy="402" r="3" fill="url(#archGold)"/>
+</svg>
