@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <linearGradient id="oliveDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5E7561"/>
+      <stop offset="100%" stop-color="#2D4034"/>
+    </linearGradient>
+    <linearGradient id="oliveLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8CA08D"/>
+      <stop offset="100%" stop-color="#566B59"/>
+    </linearGradient>
+    <radialGradient id="gardenia" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F6F1E6"/>
+      <stop offset="100%" stop-color="#DFD3BC"/>
+    </radialGradient>
+    <radialGradient id="champagneRose" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="65%" stop-color="#E7D4B4"/>
+      <stop offset="100%" stop-color="#C6A46C"/>
+    </radialGradient>
+    <linearGradient id="brassStem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC493"/>
+      <stop offset="100%" stop-color="#9A763F"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing botanical stems -->
+  <path d="M12 12 C48 34 78 72 98 128" fill="none" stroke="url(#brassStem)" stroke-width="1.8" opacity="0.8"/>
+  <path d="M18 14 C64 16 118 28 176 58" fill="none" stroke="url(#brassStem)" stroke-width="1.6" opacity="0.75"/>
+  <path d="M12 24 C18 76 32 132 58 192" fill="none" stroke="url(#brassStem)" stroke-width="1.6" opacity="0.75"/>
+  <!-- Olive leaves along upper-right branch -->
+  <g fill="url(#oliveDark)" opacity="0.9">
+    <ellipse cx="114" cy="24" rx="18" ry="6.5" transform="rotate(-14 114 24)"/>
+    <ellipse cx="144" cy="36" rx="16" ry="5.8" transform="rotate(8 144 36)"/>
+    <ellipse cx="172" cy="52" rx="14" ry="5" transform="rotate(24 172 52)"/>
+    <ellipse cx="128" cy="48" rx="15" ry="5.5" transform="rotate(34 128 48)"/>
+  </g>
+  <!-- Olive leaves along lower-left branch -->
+  <g fill="url(#oliveLight)" opacity="0.92">
+    <ellipse cx="28" cy="116" rx="18" ry="6.5" transform="rotate(74 28 116)"/>
+    <ellipse cx="38" cy="148" rx="16" ry="5.8" transform="rotate(62 38 148)"/>
+    <ellipse cx="54" cy="182" rx="14" ry="5" transform="rotate(52 54 182)"/>
+    <ellipse cx="52" cy="128" rx="15" ry="5.5" transform="rotate(28 52 128)"/>
+  </g>
+  <!-- Gold accent sprigs -->
+  <g fill="url(#brassStem)" opacity="0.85">
+    <ellipse cx="98" cy="96" rx="11" ry="4" transform="rotate(42 98 96)"/>
+    <ellipse cx="116" cy="74" rx="10" ry="3.5" transform="rotate(18 116 74)"/>
+    <circle cx="196" cy="64" r="3"/>
+    <circle cx="66" cy="206" r="3"/>
+  </g>
+  <!-- Main White Gardenia Bloom -->
+  <g transform="translate(58, 56)">
+    <ellipse cx="0" cy="-18" rx="13" ry="18" fill="url(#gardenia)" stroke="#D9CCB4" stroke-width="0.6"/>
+    <ellipse cx="17" cy="-6" rx="13" ry="18" transform="rotate(72 17 -6)" fill="url(#gardenia)" stroke="#D9CCB4" stroke-width="0.6"/>
+    <ellipse cx="11" cy="15" rx="13" ry="18" transform="rotate(144 11 15)" fill="url(#gardenia)" stroke="#D9CCB4" stroke-width="0.6"/>
+    <ellipse cx="-11" cy="15" rx="13" ry="18" transform="rotate(216 -11 15)" fill="url(#gardenia)" stroke="#D9CCB4" stroke-width="0.6"/>
+    <ellipse cx="-17" cy="-6" rx="13" ry="18" transform="rotate(288 -17 -6)" fill="url(#gardenia)" stroke="#D9CCB4" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="8" fill="url(#brassStem)"/>
+    <circle cx="0" cy="0" r="4" fill="#F8F4EC"/>
+  </g>
+  <!-- Secondary Champagne Rose -->
+  <g transform="translate(106, 44)">
+    <circle cx="0" cy="0" r="16" fill="url(#champagneRose)" stroke="#C6A46C" stroke-width="0.7"/>
+    <path d="M-9 -2 C-5 -10 7 -10 9 -1 C10 7 -4 11 -8 3 C-10 -2 -3 -6 3 -3" fill="none" stroke="#9A763F" stroke-width="1"/>
+  </g>
+  <!-- Tertiary Bud -->
+  <g transform="translate(36, 94)">
+    <circle cx="0" cy="0" r="13" fill="url(#champagneRose)" stroke="#C6A46C" stroke-width="0.7"/>
+    <path d="M-6 -1 C-3 -7 5 -7 6 0 C7 5 -3 8 -6 2" fill="none" stroke="#9A763F" stroke-width="0.9"/>
+  </g>
+</svg>

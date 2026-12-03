@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id" class="is-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Habib &amp; Adiba • Tuscan Conservatory</title>
+  <meta property="og:title" content="The Wedding of Habib & Adiba" />
+  <meta property="og:image" content="asset/img/cover-jawa-putih.jpg" />
+  <link rel="icon" type="image/svg+xml" href="asset/img/ornamen/favicon_monogram_ha.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Upright:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-locked">
+
+  <!-- Ambient Petals & Gold Motes (ref: undangan_14) -->
+  <div id="tuscan-particles" class="tuscan-particles" aria-hidden="true"></div>
+
+  <!-- Audio Latar (Bermuara) -->
+  <audio id="bg-audio" preload="auto" loop>
+    <source src="asset/music/bermuara.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Button -->
+  <div id="music-box" class="idb-audio-box" aria-label="Kontrol Musik">
+    <button type="button" id="music-toggle" class="idb-audio-btn" aria-label="Putar atau jeda musik">
+      <i class="fas fa-compact-disc" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Desktop Ambient Wings (Visible on BOTH Cover & Opened State) -->
+  <div class="tuscan-ambient-wings" aria-hidden="true">
+    <div class="wings-bg"></div>
+    <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="wings-corner wings-corner--tl" />
+    <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="wings-corner wings-corner--tr" />
+    <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="wings-corner wings-corner--bl" />
+    <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="wings-corner wings-corner--br" />
+    <img src="asset/img/ornamen/ornamen_standing_olive.svg" alt="" class="wings-vine wings-vine--left" />
+    <img src="asset/img/ornamen/ornamen_standing_olive.svg" alt="" class="wings-vine wings-vine--right" />
+  </div>
+
+  <!-- Centered Cover / Gate Overlay (#sec / #kolom — 100vh) -->
+  <div id="sec" role="dialog" aria-modal="true" aria-label="Pembuka Undangan">
+    <div id="kolom">
+      <div class="cover-frame-outer" aria-hidden="true"></div>
+      <img src="asset/img/ornamen/ornamen_standing_olive.svg" alt="" class="cover-sprig cover-sprig--left" aria-hidden="true" />
+      <img src="asset/img/ornamen/ornamen_standing_olive.svg" alt="" class="cover-sprig cover-sprig--right" aria-hidden="true" />
+
+      <div class="cover-inner">
+        <img src="asset/img/ornamen/ornamen_crest_ha.svg" alt="Monogram H & A" class="cover-crest gate-anim-1" />
+        <p class="cover-subtitle gate-anim-1">The Wedding Of</p>
+        <div class="cover-cameo gate-anim-2">
+          <img src="asset/img/cover-jawa-putih.jpg" alt="Habib dan Adiba" />
+        </div>
+        <h1 class="cover-couple gate-anim-3">Habib &amp; Adiba</h1>
+        <p class="cover-date-city gate-anim-3">
+          Senin, 28 Desember 2026<br />
+          Kediri, Jawa Timur
+        </p>
+
+        <div class="cover-ticket gate-anim-4">
+          <p class="cover-to-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+          <p id="guest-name" class="cover-guest-name">Nama Tamu</p>
+        </div>
+
+        <button type="button" id="open" class="cover-open-btn gate-anim-5">
+          <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered Invitation Shell -->
+  <div class="tuscan-shell">
+    <main class="folio-stream">
+
+      <!-- Section 1: Hero Choreographed Video Stage (#beranda, 100vh) -->
+      <section id="beranda" class="sec-100vh hero-conservatory" aria-label="Pembuka Undangan">
+        <div class="hero-video-wrap">
+          <video id="hero-video" class="hero-video" poster="asset/img/ornamen/hero_conservatory_poster.jpg" muted playsinline preload="auto">
+            <source src="asset/video/hero-conservatory-open.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div id="hero-card" class="hero-plaque">
+          <img src="asset/img/ornamen/ornamen_crest_ha.svg" alt="Crest H & A" class="hero-crest" />
+          <p class="hero-kicker">The Wedding Of</p>
+          <h2 class="hero-couple">Habib &amp; Adiba</h2>
+          <p class="hero-date">Senin, 28 Desember 2026</p>
+          <a href="#date" class="hero-cta-btn">Save The Date</a>
+        </div>
+
+        <div id="hero-scroll-hint" class="hero-scroll-hint" aria-hidden="true">
+          <span>Gulir ke bawah</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </section>
+
+      <!-- Section 2: Quote (#kutipan, 100vh) -->
+      <section id="kutipan" class="sec-100vh sec-padded quote-editorial" aria-label="Kutipan Ayat">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <div class="quote-letter-card reveal-el">
+            <p class="quote-script">It Was</p>
+            <h2 class="quote-heading">Always You</h2>
+            <img src="asset/img/ornamen/ornamen_divider_olive.svg" alt="" class="quote-divider" aria-hidden="true" />
+            <p class="quote-body">
+              “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+            </p>
+            <p class="quote-surah">(Q.S. Ar-Rum : 21)</p>
+            <div class="quote-photo-frame">
+              <img src="asset/img/galeri-putih-01.jpg" alt="Habib dan Adiba" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Kedua Mempelai (#mempelai, 100vh+) -->
+      <section id="mempelai" class="sec-100vh sec-padded mempelai-section" aria-label="Kedua Mempelai">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <p class="section-kicker reveal-el">Bismillahirrahmanirrahim</p>
+          <h2 class="section-title reveal-el">Kedua Mempelai</h2>
+          <p class="mempelai-intro reveal-el">
+            Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.
+          </p>
+
+          <article class="mempelai-card reveal-el">
+            <div class="mempelai-arch-frame">
+              <img src="asset/img/mempelai-pria-putih.jpg" alt="Habib Yulianto" class="mempelai-photo" />
+              <img src="asset/img/ornamen/ornamen_arch_filigree.svg" alt="" class="mempelai-arch-svg" aria-hidden="true" />
+            </div>
+            <span class="mempelai-role-badge">The Groom</span>
+            <h3 class="mempelai-name">Habib Yulianto</h3>
+            <p class="mempelai-parents">
+              Putra Kedua dari Bapak M. Dawam<br />&amp; (Almh) Ibu Dewi Sudarwati
+            </p>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="mempelai-ig-pill">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+              <span>@habibyulianto</span>
+            </a>
+          </article>
+
+          <div class="mempelai-amp-wrap reveal-el" aria-hidden="true">
+            <div class="mempelai-amp-circle">&amp;</div>
+          </div>
+
+          <article class="mempelai-card reveal-el">
+            <div class="mempelai-arch-frame">
+              <img src="asset/img/mempelai-wanita-putih.jpg" alt="Adiba Putri Syakila" class="mempelai-photo" />
+              <img src="asset/img/ornamen/ornamen_arch_filigree.svg" alt="" class="mempelai-arch-svg" aria-hidden="true" />
+            </div>
+            <span class="mempelai-role-badge">The Bride</span>
+            <h3 class="mempelai-name">Adiba Putri Syakila</h3>
+            <p class="mempelai-parents">
+              Putri Pertama dari Bapak Anas Rifai<br />&amp; Ibu Kholifah
+            </p>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="mempelai-ig-pill">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+              <span>@adibaputri</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 4 & 5: Save The Date & Acara (#date, 100vh+) -->
+      <section id="date" class="sec-100vh sec-padded date-section" aria-label="Jadwal Acara">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <h2 class="save-date-title reveal-el">Save The Date</h2>
+          <p class="save-date-subtitle reveal-el">
+            Dan kami bersyukur, dipertemukan Allah di waktu terbaik. Kini kami menanti hari istimewa kami.
+          </p>
+
+          <div class="countdown-ledger reveal-el" data-target="2026-12-28T03:00:00+00:00">
+            <div class="countdown-cell">
+              <span id="cd-days" class="countdown-num">00</span>
+              <span class="countdown-label">Hari</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-label">Jam</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-mins" class="countdown-num">00</span>
+              <span class="countdown-label">Menit</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-secs" class="countdown-num">00</span>
+              <span class="countdown-label">Detik</span>
+            </div>
+          </div>
+
+          <article class="ticket-event-card reveal-el">
+            <img src="asset/img/ornamen/ornamen_crest_ha.svg" alt="" class="ticket-crest" aria-hidden="true" />
+            <h3 class="ticket-title">Akad Nikah</h3>
+            <div class="ticket-meta-grid">
+              <div class="ticket-meta-col">
+                <div class="ticket-meta-kicker">Hari &amp; Tanggal</div>
+                <div class="ticket-meta-val">Senin, 28 Des 2026</div>
+              </div>
+              <div class="ticket-meta-col">
+                <div class="ticket-meta-kicker">Waktu</div>
+                <div class="ticket-meta-val">08.00 WIB</div>
+              </div>
+            </div>
+            <div class="ticket-perforation" aria-hidden="true">
+              <i class="fas fa-home"></i>
+            </div>
+            <p class="ticket-venue">
+              Tempat : <strong>KEDIAMAN MEMPELAI WANITA</strong><br />
+              Ds Pagu, Wates, Kediri, Jawa Timur
+            </p>
+            <a href="https://maps.app.goo.gl/GgLwpE6Qq8GZYBJh9" target="_blank" rel="noopener noreferrer" class="ticket-map-btn">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span>Lihat Lokasi</span>
+            </a>
+          </article>
+
+          <article class="ticket-event-card reveal-el">
+            <img src="asset/img/ornamen/ornamen_crest_ha.svg" alt="" class="ticket-crest" aria-hidden="true" />
+            <h3 class="ticket-title">Resepsi</h3>
+            <div class="ticket-meta-grid">
+              <div class="ticket-meta-col">
+                <div class="ticket-meta-kicker">Hari &amp; Tanggal</div>
+                <div class="ticket-meta-val">Senin, 28 Des 2026</div>
+              </div>
+              <div class="ticket-meta-col">
+                <div class="ticket-meta-kicker">Waktu</div>
+                <div class="ticket-meta-val">10.00 WIB – Selesai</div>
+              </div>
+            </div>
+            <div class="ticket-perforation" aria-hidden="true">
+              <i class="fas fa-home"></i>
+            </div>
+            <p class="ticket-venue">
+              Tempat : <strong>KEDIAMAN MEMPELAI WANITA</strong><br />
+              Ds Pagu, Wates, Kediri, Jawa Timur
+            </p>
+            <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="ticket-map-btn">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span>Lihat Lokasi</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 6: Love Story (#cerita, 100vh+) -->
+      <section id="cerita" class="sec-100vh sec-padded story-section" aria-label="Cerita Cinta">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <p class="story-kicker reveal-el">Our</p>
+          <h2 class="section-title reveal-el">Love Story</h2>
+
+          <div class="story-photo-arch reveal-el">
+            <img src="asset/img/galeri-putih-02.jpg" alt="Our Love Story" />
+          </div>
+
+          <div class="vine-timeline">
+            <article class="vine-chapter reveal-el">
+              <span class="vine-seal">I</span>
+              <h3 class="vine-chapter-title">Awal Cerita</h3>
+              <p class="vine-chapter-desc">
+                Berawal dari pertemuan sederhana, kami saling mengenal dan mulai berbagi banyak cerita. Tanpa disadari, kebersamaan itu tumbuh menjadi rasa nyaman yang semakin kuat dari hari ke hari.
+              </p>
+            </article>
+            <article class="vine-chapter reveal-el">
+              <span class="vine-seal">II</span>
+              <h3 class="vine-chapter-title">Lamaran</h3>
+              <p class="vine-chapter-desc">
+                Dengan niat yang tulus dan restu keluarga, kami memutuskan untuk melangkah ke tahap yang lebih serius. Momen lamaran menjadi awal dari perjalanan baru yang penuh harapan dan doa baik.
+              </p>
+            </article>
+            <article class="vine-chapter reveal-el">
+              <span class="vine-seal">III</span>
+              <h3 class="vine-chapter-title">Pernikahan</h3>
+              <p class="vine-chapter-desc">
+                Kini kami sampai pada hari yang kami nantikan, hari di mana dua hati dipersatukan dalam ikatan suci pernikahan. Semoga langkah ini menjadi awal kehidupan baru yang penuh cinta, kebahagiaan, dan keberkahan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7 & 8: Galeri Bento, Custom Prewedding Video & Live Streaming (#galeri, 100vh+) -->
+      <section id="galeri" class="sec-100vh sec-padded gallery-section" aria-label="Galeri Foto dan Live Streaming">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <p class="section-kicker reveal-el">Captured Moments</p>
+          <h2 class="section-title reveal-el">Galeri Foto</h2>
+
+          <div class="cinema-frame reveal-el">
+            <video id="prewedding-video" class="cinema-video" poster="asset/img/ornamen/prewedding_reel_poster.jpg" autoplay muted loop playsinline controls>
+              <source src="asset/video/prewedding-vintage-reel.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <div class="bento-gallery" id="gallery-grid">
+            <a href="asset/img/galeri-putih-01.jpg" class="bento-item bento-item--wide" data-index="0"><img src="asset/img/galeri-putih-01.jpg" alt="Galeri 1" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-02.jpg" class="bento-item" data-index="1"><img src="asset/img/galeri-putih-02.jpg" alt="Galeri 2" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-03.jpg" class="bento-item" data-index="2"><img src="asset/img/galeri-putih-03.jpg" alt="Galeri 3" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-04.jpg" class="bento-item bento-item--wide" data-index="3"><img src="asset/img/galeri-putih-04.jpg" alt="Galeri 4" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-05.jpg" class="bento-item" data-index="4"><img src="asset/img/galeri-putih-05.jpg" alt="Galeri 5" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-06.jpg" class="bento-item" data-index="5"><img src="asset/img/galeri-putih-06.jpg" alt="Galeri 6" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-07.jpg" class="bento-item" data-index="6"><img src="asset/img/galeri-putih-07.jpg" alt="Galeri 7" loading="lazy" /></a>
+            <a href="asset/img/galeri-putih-08.jpg" class="bento-item" data-index="7"><img src="asset/img/galeri-putih-08.jpg" alt="Galeri 8" loading="lazy" /></a>
+          </div>
+
+          <article class="broadcast-pass reveal-el">
+            <div class="broadcast-badge">
+              <i class="fas fa-video" aria-hidden="true"></i>
+              <span>Virtual Broadcast</span>
+            </div>
+            <h3 class="broadcast-title">Live Streaming</h3>
+            <p class="broadcast-desc">
+              Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual yang disiarkan langsung melalui media sosial di bawah ini.
+            </p>
+            <p class="broadcast-schedule">Senin, 28 Desember 2026 • Pukul 08.00 WIB</p>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="broadcast-btn">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+              <span>@Habib</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 9: Amplop Digital (#amplop-sec, 100vh) -->
+      <section id="amplop-sec" class="sec-100vh sec-padded amplop-section" aria-label="Amplop Digital">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <div class="ledger-card reveal-el">
+            <h2 class="section-title">Amplop Digital</h2>
+            <img src="asset/img/ornamen/ornamen_divider_olive.svg" alt="" class="quote-divider" aria-hidden="true" />
+            <p class="ledger-desc">
+              Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.
+            </p>
+            <button type="button" id="klik" class="klik-btn" aria-expanded="false" aria-controls="amplop">
+              <i class="fas fa-gift" aria-hidden="true"></i>
+              <span>Klik Disini</span>
+            </button>
+
+            <div id="amplop">
+              <div class="banknote-card">
+                <div class="banknote-top">
+                  <img src="asset/img/chip-atm-1-2-1-1-1-3-1-1.png" alt="Chip ATM" class="banknote-chip" />
+                  <img src="asset/img/BCA_5770.webp" alt="Logo BCA" class="banknote-logo" />
+                </div>
+                <div class="banknote-num">12345678</div>
+                <div class="banknote-owner">A.N. HABIB</div>
+                <button type="button" class="copy-pill-btn" data-copy="12345678" data-toast="copy-toast-rek">
+                  <i class="fas fa-copy" aria-hidden="true"></i>
+                  <span>Copy Rekening</span>
+                </button>
+                <div id="copy-toast-rek" class="copy-toast" role="status" aria-live="polite">Nomor rekening tersalin.</div>
+              </div>
+
+              <div class="parcel-card">
+                <div class="parcel-icon"><i class="fas fa-gift" aria-hidden="true"></i></div>
+                <h3 class="parcel-title">Kirim Hadiah</h3>
+                <p class="parcel-line">Nama Penerima : Habib Yulianto</p>
+                <p class="parcel-line">No. HP : 1234567890</p>
+                <p class="parcel-line">Alamat : Ds Pagu Kec.Wates Kab. Kediri</p>
+                <button type="button" class="copy-pill-btn" data-copy="Habib Yulianto (1234567890) - Ds Pagu Kec.Wates Kab. Kediri" data-toast="copy-toast-addr">
+                  <i class="fas fa-copy" aria-hidden="true"></i>
+                  <span>Salin Alamat</span>
+                </button>
+                <div id="copy-toast-addr" class="copy-toast" role="status" aria-live="polite">Alamat pengiriman tersalin.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: Ucapkan Sesuatu / RSVP (#ucapan, 100vh) -->
+      <section id="ucapan" class="sec-100vh sec-padded rsvp-section" aria-label="Ucapan dan RSVP">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--tl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="sec-corner sec-corner--br" aria-hidden="true" />
+        <div class="sec-inner">
+          <div class="ledger-card reveal-el">
+            <h2 class="section-title">Ucapkan Sesuatu</h2>
+            <p class="ledger-desc">Berikan Ucapan &amp; Doa Restu</p>
+
+            <div class="rsvp-stats">
+              <div class="rsvp-stat-box">
+                <span id="stat-hadir" class="rsvp-stat-num">0</span>
+                <span class="rsvp-stat-label">Hadir</span>
+              </div>
+              <div class="rsvp-stat-box">
+                <span id="stat-tidak" class="rsvp-stat-num">0</span>
+                <span class="rsvp-stat-label">Tidak Hadir</span>
+              </div>
+            </div>
+
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <div>
+                <input type="text" id="rsvp-name" class="rsvp-input" placeholder="Nama Kamu" maxlength="80" />
+                <div id="rsvp-name-err" class="rsvp-error" role="alert">Mohon masukkan nama Anda terlebih dahulu.</div>
+              </div>
+              <div>
+                <textarea id="rsvp-message" class="rsvp-textarea" rows="3" maxlength="1000" placeholder="Berikan Ucapan &amp; Do'a"></textarea>
+              </div>
+              <div>
+                <div class="rsvp-presence-label">Konfirmasi Kehadiran ?</div>
+                <div class="rsvp-pills">
+                  <button type="button" class="rsvp-pill rsvp-pill--hadir is-active" data-status="Hadir">&#10004; Hadir</button>
+                  <button type="button" class="rsvp-pill rsvp-pill--tidak" data-status="Tidak Hadir">&#10006; Tidak Hadir</button>
+                </div>
+              </div>
+              <button type="submit" class="rsvp-send">Kirim Ucapan</button>
+            </form>
+
+            <ul id="rsvp-list" class="rsvp-list" aria-live="polite"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 11: Closing (#penutup, 100vh) -->
+      <section id="penutup" class="sec-100vh closing-section" aria-label="Penutup">
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="closing-corner closing-corner--bl" aria-hidden="true" />
+        <img src="asset/img/ornamen/ornamen_bouquet_corner.svg" alt="" class="closing-corner closing-corner--br" aria-hidden="true" />
+        <div class="closing-card reveal-el">
+          <img src="asset/img/footer-jawa-putih.jpg" alt="Habib dan Adiba" class="closing-photo" />
+          <img src="asset/img/ornamen/ornamen_divider_olive.svg" alt="" class="quote-divider" aria-hidden="true" />
+          <p class="closing-text">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.
+          </p>
+          <p class="closing-kami">Kami yang berbahagia,</p>
+          <h2 class="closing-couple">Habib &amp; Adiba</h2>
+        </div>
+      </section>
+
+      <!-- Section 12: Footer -->
+      <footer class="site-footer">
+        <p class="footer-monogram">Habib &amp; Adiba</p>
+        <p class="footer-sub">28 Desember 2026 • Kediri, Jawa Timur</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lightbox-dialog" aria-label="Pratinjau Galeri">
+    <div class="lightbox-shell">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Pratinjau Foto" />
+      <div class="lightbox-controls">
+        <button type="button" id="lb-prev" class="lightbox-btn" aria-label="Foto sebelumnya"><i class="fas fa-chevron-left"></i></button>
+        <span id="lb-counter">1 / 8</span>
+        <button type="button" id="lb-next" class="lightbox-btn" aria-label="Foto berikutnya"><i class="fas fa-chevron-right"></i></button>
+        <button type="button" id="lb-close" class="lightbox-btn" aria-label="Tutup"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

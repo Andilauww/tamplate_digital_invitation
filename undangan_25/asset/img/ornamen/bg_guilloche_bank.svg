@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" width="480" height="280">
+  <defs>
+    <linearGradient id="notePaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="55%" stop-color="#F4EDE0"/>
+      <stop offset="100%" stop-color="#EAE0CA"/>
+    </linearGradient>
+    <pattern id="guilloche" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#C6A46C" stroke-width="0.45" stroke-opacity="0.24"/>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#C6A46C" stroke-width="0.45" stroke-opacity="0.18"/>
+      <circle cx="40" cy="40" r="18" fill="none" stroke="#C6A46C" stroke-width="0.45" stroke-opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="280" rx="16" fill="url(#notePaper)"/>
+  <rect width="480" height="280" rx="16" fill="url(#guilloche)"/>
+  <rect x="10" y="10" width="460" height="260" rx="11" fill="none" stroke="#C6A46C" stroke-width="1.1" stroke-opacity="0.55"/>
+  <rect x="15" y="15" width="450" height="250" rx="8" fill="none" stroke="#C6A46C" stroke-width="0.6" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+</svg>
